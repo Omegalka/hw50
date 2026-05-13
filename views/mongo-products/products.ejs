@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container">
+        <section class="page-header">
+            <span class="badge">MongoDB Atlas</span>
+            <h1>Products from MongoDB</h1>
+            <p class="description">
+                This page reads product data from MongoDB Atlas and renders it on the server.
+            </p>
+        </section>
+
+        <% if (products.length === 0) { %>
+            <div class="details-card">
+                <h2>No products found</h2>
+                <p>Add documents to the MongoDB collection to display them here.</p>
+            </div>
+        <% } else { %>
+            <div class="card-list">
+                <% products.forEach(function(product) { %>
+                    <div class="card">
+                        <h2><%= product.name %></h2>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <%= product.category %>
+                        </p>
+
+                        <p>
+                            <strong>Price:</strong>
+                            $<%= product.price %>
+                        </p>
+
+                        <p>
+                            <%= product.description %>
+                        </p>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+
+        <div class="page-actions">
+            <a class="text-link" href="/">Home</a>
+            <a class="text-link" href="/users">Users</a>
+            <a class="text-link" href="/articles">Articles</a>
+        </div>
+    </main>
+</body>
+</html>

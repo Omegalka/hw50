@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container">
+        <section class="page-header">
+            <span class="badge">EJS Template</span>
+            <h1>Article Details</h1>
+            <p class="description">This page is rendered using EJS template engine.</p>
+        </section>
+
+        <div class="details-card">
+            <h2><%= article.title %></h2>
+            <p>
+                <strong>ID:</strong>
+                <%= article.id %>
+            </p>
+            <p>
+                <strong>Author:</strong>
+                <%= article.author %>
+            </p>
+            <p>
+                <strong>Content:</strong>
+                <%= article.content %>
+            </p>
+
+            <a class="button" href="/articles">Back to articles</a>
+        </div>
+    </main>
+</body>
+</html>

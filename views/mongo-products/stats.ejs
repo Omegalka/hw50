@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container">
+        <section class="page-header">
+            <span class="badge">MongoDB Aggregation</span>
+            <h1>Product Statistics</h1>
+            <p class="description">
+                This page uses MongoDB aggregation to calculate statistics by product category.
+            </p>
+        </section>
+
+        <% if (stats.length === 0) { %>
+            <div class="details-card">
+                <h2>No statistics available</h2>
+                <p>Add products to the database to generate statistics.</p>
+            </div>
+        <% } else { %>
+            <div class="card-list">
+                <% stats.forEach(function(item) { %>
+                    <div class="card">
+                        <h2><%= item.category %></h2>
+
+                        <p>
+                            <strong>Products count:</strong>
+                            <%= item.productsCount %>
+                        </p>
+
+                        <p>
+                            <strong>Average price:</strong>
+                            $<%= item.averagePrice %>
+                        </p>
+
+                        <p>
+                            <strong>Total price:</strong>
+                            $<%= item.totalPrice %>
+                        </p>
+
+                        <p>
+                            <strong>Min price:</strong>
+                            $<%= item.minPrice %>
+                        </p>
+
+                        <p>
+                            <strong>Max price:</strong>
+                            $<%= item.maxPrice %>
+                        </p>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+
+        <div class="page-actions">
+            <a class="text-link" href="/mongo-products">Products page</a>
+            <a class="text-link" href="/mongo-products/cursor-page">Cursor page</a>
+        </div>
+    </main>
+</body>
+</html>

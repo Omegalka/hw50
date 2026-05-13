@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container">
+        <section class="page-header">
+            <span class="badge">EJS Template</span>
+            <h1>Articles List</h1>
+            <p class="description">This page is rendered using EJS template engine.</p>
+        </section>
+
+        <div class="card-list">
+            <% articles.forEach(function(article) { %>
+                <div class="card">
+                    <h2><%= article.title %></h2>
+                    <p>
+                        <strong>Author:</strong>
+                        <%= article.author %>
+                    </p>
+                    <p><%= article.content %></p>
+                    <a class="button" href="/articles/<%= article.id %>">View details</a>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="page-actions">
+            <a class="text-link" href="/theme">Change theme</a>
+            <a class="text-link" href="/users">Go to users</a>
+        </div>
+    </main>
+</body>
+</html>

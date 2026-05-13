@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container">
+        <section class="page-header">
+            <span class="badge">MongoDB Cursor</span>
+            <h1>Products Loaded with Cursor</h1>
+            <p class="description">
+                This page reads products using a MongoDB cursor. 
+                The cursor processes documents one by one instead of loading the whole collection at once.
+            </p>
+        </section>
+
+        <% if (products.length === 0) { %>
+            <div class="details-card">
+                <h2>No products found</h2>
+                <p>Add documents to the MongoDB collection to display them here.</p>
+            </div>
+        <% } else { %>
+            <div class="card-list">
+                <% products.forEach(function(product) { %>
+                    <div class="card">
+                        <h2><%= product.name %></h2>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <%= product.category %>
+                        </p>
+
+                        <p>
+                            <strong>Price:</strong>
+                            $<%= product.price %>
+                        </p>
+
+                        <p>
+                            <%= product.description %>
+                        </p>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+
+        <div class="page-actions">
+            <a class="text-link" href="/mongo-products">Regular products page</a>
+            <a class="text-link" href="/mongo-products/stats-page">Statistics page</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= title
+        link(rel="icon", href="/favicon.ico")
+        link(rel="stylesheet", href="/css/style.css")
+    body(class=theme)
+        main.container
+            section.page-header
+                span.badge PUG Template
+                h1 User Details
+                p.description This page is rendered using PUG template engine.
+
+            .details-card
+                h2= user.username
+                p
+                    strong ID:
+                    |  #{user.id}
+                p
+                    strong Email:
+                    |  #{user.email}
+                p
+                    strong Role:
+                    |  #{user.role}
+
+                a.button(href="/users") Back to users

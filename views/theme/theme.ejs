@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= theme %>">
+    <main class="container auth-container">
+        <section class="page-header">
+            <span class="badge">Cookies</span>
+            <h1>Theme Settings</h1>
+            <p class="description">Choose your favorite theme. The value will be saved in cookies.</p>
+        </section>
+
+        <form class="form-card" method="POST" action="/theme">
+            <label>
+                Select theme
+                <select name="theme">
+                    <option value="light">Light theme</option>
+                    <option value="dark">Dark theme</option>
+                </select>
+            </label>
+
+            <button class="button" type="submit">Save theme</button>
+        </form>
+
+        <div class="details-card small-card">
+            <p><strong>Current theme:</strong> <%= theme %></p>
+            <a class="text-link" href="/users">Go to users page</a>
+            <a class="text-link" href="/articles">Go to articles page</a>
+        </div>
+    </main>
+</body>
+</html>
